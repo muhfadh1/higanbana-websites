@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HIGANBANA — 彼岸花 | Bunga dari Tepian Seberang</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Noto Serif JP, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Noto+Serif+JP:wght@300;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#050203',
+            obsidian: '#0b0406',
+            crimson: {
+              deep: '#450a0a',
+              dark: '#991b1b',
+              vivid: '#dc2626',
+              glow: '#ef4444',
+            },
+            ivory: '#f5ebe0',
+            warmgray: '#a8999c',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            jp: ['"Noto Serif JP"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --accent-primary: #dc2626;
+      --accent-glow: rgba(220, 38, 38, 0.35);
+      --accent-soft: rgba(239, 68, 68, 0.14);
+    }
+
+    body {
+      background-color: #050203;
+      color: #f5ebe0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050203;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #450a0a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #dc2626;
+    }
+
+    /* Chiaroscuro Vignette & Ambient Glow */
+    .chiaroscuro-vignette {
+      background: radial-gradient(circle at 50% 35%, rgba(153, 27, 27, 0.16) 0%, rgba(11, 4, 6, 0.75) 55%, #050203 100%);
+    }
+
+    .crimson-orb {
+      transition: background 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s ease;
+      background: radial-gradient(circle, var(--accent-glow) 0%, rgba(5, 2, 3, 0) 70%);
+    }
+
+    /* SVG Higanbana Bloom & Sway Animations */
+    @keyframes flowerSway {
+      0%, 100% {
+        transform: rotate(-1.6deg) translateY(0px);
+      }
+      50% {
+        transform: rotate(1.8deg) translateY(-4px);
+      }
+    }
+
+    @keyframes stamenPulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.45));
+      }
+      50% {
+        filter: drop-shadow(0 0 15px rgba(239, 68, 68, 0.85));
+      }
+    }
+
+    @keyframes petalUnfurl {
+      0% {
+        opacity: 0;
+        transform: scale(0.72) rotate(-8deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes drawStamen {
+      0% {
+        stroke-dashoffset: 260;
+        opacity: 0;
+      }
+      30% {
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+
+    .higanbana-sway {
+      transform-origin: 250px 470px;
+      animation: flowerSway 7s ease-in-out infinite;
+    }
+
+    .higanbana-glow-pulse {
+      animation: stamenPulse 4.5s ease-in-out infinite;
+    }
+
+    .petal-animate {
+      transform-origin: 250px 237px;
+      will-change: transform, opacity;
+    }
+
+    .petal-ribbon {
+      transform-origin: 250px 237px;
+      will-change: transform, opacity;
+    }
+
+    .stamen-line {
+      stroke-dasharray: 320;
+      stroke-dashoffset: 0;
+      will-change: stroke-dashoffset, opacity, transform;
+    }
+
+    .anther-dot {
+      transform-origin: 250px 237px;
+      will-change: transform, opacity;
+    }
+
+    @keyframes rebloomSpin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .spin-once {
+      animation: rebloomSpin 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3D Tilt & Hover Glow Card */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out, box-shadow 0.4s ease, border-color 0.4s ease;
+      background: linear-gradient(160deg, rgba(20, 7, 10, 0.88) 0%, rgba(8, 3, 5, 0.95) 100%);
+    }
+    .tilt-card:hover {
+      border-color: rgba(239, 68, 68, 0.45);
+      box-shadow: 0 20px 50px -15px rgba(220, 38, 38, 0.25);
+    }
+
+    /* Vertical Japanese Kanji Accent */
+    .writing-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+    }
+
+    /* Hotspot pulse */
+    @keyframes hotspotPing {
+      0% {
+        transform: scale(1);
+        opacity: 0.85;
+      }
+      100% {
+        transform: scale(2.3);
+        opacity: 0;
+      }
+    }
+    .hotspot-ring::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 1px solid #ef4444;
+      animation: hotspotPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-void text-ivory antialiased selection:bg-crimson-vivid selection:text-white">
+
+  <!-- Background Particle Canvas (Petals & Glowing Stamens) -->
+  <canvas id="particle-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Ambient Chiaroscuro Light Orb -->
+  <div id="ambient-orb" class="crimson-orb fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[75vw] h-[75vw] max-w-[820px] max-h-[820px] rounded-full pointer-events-none z-0 blur-3xl opacity-80"></div>
+
+  <!-- Minimalist Floating Navigation -->
+  <header class="fixed top-0 inset-x-0 z-40 transition-all duration-500 backdrop-blur-md bg-void/70 border-b border-white/[0.06]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-3 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-crimson-vivid shadow-[0_0_12px_#ef4444] group-hover:scale-125 transition-transform"></span>
+        <span class="font-serif text-lg sm:text-xl tracking-[0.2em] font-semibold text-ivory">HIGANBANA</span>
+        <span class="font-jp text-xs text-crimson-glow/90 tracking-widest border-l border-white/15 pl-3">彼岸花</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.18em] text-warmgray">
+        <a href="#botani" class="hover:text-ivory transition-colors py-2">Botani</a>
+        <a href="#filosofi" class="hover:text-ivory transition-colors py-2">Makna</a>
+        <a href="#budaya" class="hover:text-ivory transition-colors py-2">Budaya</a>
+        <a href="#fakta" class="hover:text-ivory transition-colors py-2">Fakta & Puisi</a>
+      </nav>
+
+      <a href="#botani" class="text-xs tracking-[0.15em] uppercase px-4 py-2 rounded-full border border-crimson-vivid/50 bg-crimson-deep/30 text-ivory hover:bg-crimson-vivid hover:border-crimson-vivid transition-all duration-300">
+        Telusuri
+      </a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       1. HERO SECTION
+  ========================================================== -->
+  <section id="hero" class="relative min-h-screen flex items-center pt-24 pb-16 px-5 sm:px-8 overflow-hidden z-10">
+    <div class="chiaroscuro-vignette absolute inset-0 pointer-events-none"></div>
+
+    <!-- Decorative Vertical Japanese Kanji -->
+    <div class="hidden lg:flex flex-col items-center gap-4 fixed right-8 top-1/2 -translate-y-1/2 z-20 pointer-events-none opacity-45">
+      <span class="writing-vertical font-jp text-sm tracking-[0.45em] text-crimson-glow">彼岸花・曼珠沙華</span>
+      <span class="w-px h-16 bg-gradient-to-b from-crimson-vivid to-transparent"></span>
+    </div>
+
+    <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center relative z-10">
+      <!-- Left Editorial Copy -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-crimson-vivid/30 text-xs tracking-[0.2em] uppercase text-crimson-glow">
+          <span class="w-1.5 h-1.5 rounded-full bg-crimson-glow animate-pulse"></span>
+          Lycoris radiata • Red Spider Lily
+        </div>
+
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-ivory">
+          HIGANBANA
+          <span class="block font-jp text-3xl sm:text-4xl lg:text-5xl font-light text-crimson-vivid mt-2 tracking-[0.22em]">
+            — 彼岸花 —
+          </span>
+        </h1>
+
+        <p class="font-serif italic text-2xl sm:text-3xl text-ivory/90">
+          “Bunga dari Tepian Seberang”
+        </p>
+
+        <p class="text-warmgray text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
+          Mekar menyala bagai bara api di tengah gelapnya ekuinoks musim gugur. Ia adalah paradoks alam: memikat sekaligus mematikan, simbol perpisahan yang abadi, namun menjadi penjaga sunyi bagi kenangan yang tak pernah padam.
+        </p>
+
+        <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+          <a href="#botani" class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-gradient-to-r from-crimson-dark to-crimson-vivid text-ivory font-medium text-sm tracking-wider shadow-[0_0_30px_rgba(220,38,38,0.4)] hover:shadow-[0_0_45px_rgba(239,68,68,0.65)] transition-all duration-300">
+            <span>Jelajahi Misterinya</span>
+            <svg class="w-4 h-4 group-hover:translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </a>
+          <a href="#filosofi" class="px-6 py-3.5 rounded-full border border-white/15 bg-white/[0.02] hover:bg-white/[0.06] text-ivory/90 text-sm tracking-wider transition-all">
+            Makna & Filosofi
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Interactive Blooming Higanbana SVG Illustration -->
+      <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
+        <div class="relative w-full max-w-[380px] sm:max-w-[430px] aspect-square flex items-center justify-center">
+          <!-- Back Halo Glow -->
+          <div id="hero-flower-halo" class="absolute inset-8 rounded-full bg-crimson-vivid/20 blur-3xl transition-colors duration-700"></div>
+
+          <!-- Custom Botanical SVG of Higanbana -->
+          <svg id="hero-higanbana-svg" viewBox="0 0 500 500" class="w-full h-full overflow-visible higanbana-glow-pulse cursor-pointer" aria-label="Ilustrasi Bunga Higanbana Mekar">
+            <defs>
+              <radialGradient id="petalGrad" cx="50%" cy="60%" r="60%">
+                <stop offset="0%" stop-color="#ff4d4d" />
+                <stop offset="55%" stop-color="#dc2626" />
+                <stop offset="100%" stop-color="#7f1d1d" />
+              </radialGradient>
+              <linearGradient id="stemGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#4d7c0f" />
+                <stop offset="40%" stop-color="#1a2e05" />
+                <stop offset="100%" stop-color="#050203" />
+              </linearGradient>
+              <linearGradient id="stamenGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#991b1b" />
+                <stop offset="65%" stop-color="#ef4444" />
+                <stop offset="100%" stop-color="#fca5a5" />
+              </linearGradient>
+            </defs>
+
+            <g class="higanbana-sway">
+              <!-- Slender Leafless Stem -->
+              <path d="M250,490 C248,400 253,310 250,238" stroke="url(#stemGrad)" stroke-width="5.5" stroke-linecap="round" fill="none" />
+
+              <!-- Long Sweeping Stamens (Spider Legs) -->
+              <g id="stamen-group" fill="none" stroke="url(#stamenGrad)" stroke-linecap="round">
+                <!-- Left Sweeping Filaments -->
+                <path class="stamen-line" stroke-width="2" d="M248,236 C205,195 135,190 78,142" />
+                <path class="stamen-line" stroke-width="1.8" d="M247,238 C195,215 118,225 62,192" />
+                <path class="stamen-line" stroke-width="2.1" d="M248,240 C190,235 125,268 74,254" />
+                <path class="stamen-line" stroke-width="1.7" d="M249,242 C200,258 148,305 106,312" />
+                <path class="stamen-line" stroke-width="1.9" d="M248,234 C215,172 162,135 116,96" />
+
+                <!-- Right Sweeping Filaments -->
+                <path class="stamen-line" stroke-width="2" d="M252,236 C295,195 365,190 422,142" />
+                <path class="stamen-line" stroke-width="1.8" d="M253,238 C305,215 382,225 438,192" />
+                <path class="stamen-line" stroke-width="2.1" d="M252,240 C310,235 375,268 426,254" />
+                <path class="stamen-line" stroke-width="1.7" d="M251,242 C300,258 352,305 394,312" />
+                <path class="stamen-line" stroke-width="1.9" d="M252,234 C285,172 338,135 384,96" />
+
+                <!-- Upper Crown Filaments -->
+                <path class="stamen-line" stroke-width="1.8" d="M250,233 C232,165 202,115 178,66" />
+                <path class="stamen-line" stroke-width="1.8" d="M250,233 C268,165 298,115 322,66" />
+                <path class="stamen-line" stroke-width="2" d="M250,232 C248,155 252,102 250,52" />
+              </g>
+
+              <!-- Glowing Anther Tips (Pollen Dots) -->
+              <g id="anther-tips" fill="#fca5a5">
+                <circle class="anther-dot" cx="78" cy="142" r="3" />
+                <circle class="anther-dot" cx="62" cy="192" r="2.6" />
+                <circle class="anther-dot" cx="74" cy="254" r="3" />
+                <circle class="anther-dot" cx="106" cy="312" r="2.5" />
+                <circle class="anther-dot" cx="116" cy="96" r="2.8" />
+                <circle class="anther-dot" cx="422" cy="142" r="3" />
+                <circle class="anther-dot" cx="438" cy="192" r="2.6" />
+                <circle class="anther-dot" cx="426" cy="254" r="3" />
+                <circle class="anther-dot" cx="394" cy="312" r="2.5" />
+                <circle class="anther-dot" cx="384" cy="96" r="2.8" />
+                <circle class="anther-dot" cx="178" cy="66" r="2.8" />
+                <circle class="anther-dot" cx="322" cy="66" r="2.8" />
+                <circle class="anther-dot" cx="250" cy="52" r="3.2" />
+              </g>
+
+              <!-- Recurved Ruffled Petals (Tepals) -->
+              <g class="petal-animate">
+                <!-- Left & Right Curled Ribbons -->
+                <path class="petal-ribbon" d="M250,236 C215,205 168,206 142,226 C168,224 202,226 246,240 Z" fill="url(#petalGrad)" />
+                <path class="petal-ribbon" d="M250,236 C285,205 332,206 358,226 C332,224 298,226 254,240 Z" fill="url(#petalGrad)" />
+
+                <path class="petal-ribbon" d="M248,238 C202,226 155,244 138,272 C164,260 202,248 247,242 Z" fill="url(#petalGrad)" opacity="0.92" />
+                <path class="petal-ribbon" d="M252,238 C298,226 345,244 362,272 C336,260 298,248 253,242 Z" fill="url(#petalGrad)" opacity="0.92" />
+
+                <!-- Upper Curled Petals -->
+                <path class="petal-ribbon" d="M249,235 C224,192 188,168 158,175 C186,184 218,205 247,237 Z" fill="url(#petalGrad)" />
+                <path class="petal-ribbon" d="M251,235 C276,192 312,168 342,175 C314,184 282,205 253,237 Z" fill="url(#petalGrad)" />
+
+                <path class="petal-ribbon" d="M250,234 C236,182 222,146 202,135 C222,154 238,188 249,235 Z" fill="#ef4444" opacity="0.9" />
+                <path class="petal-ribbon" d="M250,234 C264,182 278,146 298,135 C278,154 262,188 251,235 Z" fill="#ef4444" opacity="0.9" />
+
+                <!-- Lower Drooping Curled Petals -->
+                <path class="petal-ribbon" d="M248,241 C212,256 184,288 186,316 C198,292 222,265 249,243 Z" fill="#b91c1c" />
+                <path class="petal-ribbon" d="M252,241 C288,256 316,288 314,316 C302,292 278,265 251,243 Z" fill="#b91c1c" />
+
+                <!-- Central Calyx Highlight -->
+                <circle id="flower-core-glow" cx="250" cy="237" r="7" fill="#fca5a5" opacity="0.85" />
+                <circle id="flower-core-ring" cx="250" cy="237" r="12" fill="none" stroke="#ef4444" stroke-width="1.2" opacity="0.6" />
+              </g>
+            </g>
+          </svg>
+        </div>
+        <button id="rebloom-btn" type="button" class="mt-2 text-xs tracking-[0.2em] uppercase text-warmgray hover:text-crimson-glow active:scale-95 transition-all duration-300 flex items-center gap-2 py-2.5 px-5 rounded-full border border-white/15 hover:border-crimson-vivid/60 bg-white/[0.03] hover:bg-crimson-deep/30 cursor-pointer relative z-20">
+          <span id="rebloom-icon" class="inline-block text-sm leading-none">↻</span>
+          <span id="rebloom-label">Mekarkan Ulang Kelopak</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. CIRI UTAMA & KEUNIKAN BOTANI (LYCORIS RADIATA)
+  ========================================================== -->
+  <section id="botani" class="relative py-24 sm:py-32 px-5 sm:px-8 border-t border-white/[0.06] z-10">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <div class="reveal max-w-2xl mb-16">
+        <p class="text-xs uppercase tracking-[0.25em] text-crimson-glow mb-3">01 • Anatomi & Keunikan Alam</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory leading-tight">
+          Keajaiban Botani <span class="italic text-crimson-vivid">Lycoris radiata</span>
+        </h2>
+        <p class="text-warmgray mt-4 leading-relaxed">
+          Di balik siluetnya yang menyerupai kembang api merah menyala, Higanbana menyimpan siklus biologis langka yang membedakannya dari hampir semua tanaman berbunga lainnya.
+        </p>
+      </div>
+
+      <!-- Interactive Anatomy Diagram + Detail Panel -->
+      <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-20 bg-obsidian/80 border border-white/10 rounded-3xl p-6 sm:p-10 backdrop-blur-md">
+        <!-- Interactive Hotspot Canvas -->
+        <div class="lg:col-span-6 relative flex flex-col items-center justify-center bg-void/90 rounded-2xl p-6 border border-white/[0.06] min-h-[360px]">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-warmgray/70 mb-2">Klik titik merah pada anatomi bunga</span>
+
+          <svg viewBox="0 0 400 380" class="w-full max-w-[330px] h-auto overflow-visible">
+            <!-- Stem -->
+            <path d="M200,365 L200,175" stroke="#365314" stroke-width="5" stroke-linecap="round" />
+            <!-- Soil & Underground Bulb -->
+            <path d="M80,335 Q200,325 320,335" stroke="#450a0a" stroke-width="1.5" stroke-dasharray="4 4" fill="none" />
+            <ellipse cx="200" cy="352" rx="22" ry="15" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.2" />
+            <!-- Petals -->
+            <g fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round">
+              <path d="M200,175 C160,145 115,155 95,180" />
+              <path d="M200,175 C240,145 285,155 305,180" />
+              <path d="M200,175 C165,120 125,110 100,122" />
+              <path d="M200,175 C235,120 275,110 300,122" />
+              <path d="M200,175 C175,195 145,225 145,250" />
+              <path d="M200,175 C225,195 255,225 255,250" />
+            </g>
+            <!-- Long Stamens -->
+            <g fill="none" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round">
+              <path d="M200,175 C140,115 85,95 45,65" />
+              <path d="M200,175 C260,115 315,95 355,65" />
+              <path d="M200,175 C135,155 75,170 35,160" />
+              <path d="M200,175 C265,155 325,170 365,160" />
+              <path d="M200,175 C190,105 185,60 175,28" />
+              <path d="M200,175 C210,105 215,60 225,28" />
+            </g>
+          </svg>
+
+          <!-- Interactive Hotspot Buttons -->
+          <button type="button" data-part="stamen" class="anatomy-btn hotspot-ring active absolute top-[22%] left-[22%] w-7 h-7 rounded-full bg-crimson-vivid text-white text-xs font-bold flex items-center justify-center shadow-[0_0_15px_#ef4444] transition-transform hover:scale-110" aria-label="Benang Sari Panjang">1</button>
+          <button type="button" data-part="petal" class="anatomy-btn hotspot-ring absolute top-[43%] right-[24%] w-7 h-7 rounded-full bg-crimson-dark border border-crimson-glow text-white text-xs font-bold flex items-center justify-center transition-transform hover:scale-110" aria-label="Kelopak Melengkung">2</button>
+          <button type="button" data-part="stem" class="anatomy-btn hotspot-ring absolute top-[66%] left-[46%] w-7 h-7 rounded-full bg-crimson-dark border border-crimson-glow text-white text-xs font-bold flex items-center justify-center transition-transform hover:scale-110" aria-label="Batang Tanpa Daun">3</button>
+          <button type="button" data-part="bulb" class="anatomy-btn hotspot-ring absolute bottom-[8%] left-[46%] w-7 h-7 rounded-full bg-crimson-dark border border-crimson-glow text-white text-xs font-bold flex items-center justify-center transition-transform hover:scale-110" aria-label="Umbi Beracun Lycorine">4</button>
+        </div>
+
+        <!-- Anatomy Explanation Box -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-part="stamen" class="anatomy-tab px-3.5 py-1.5 rounded-full text-xs tracking-wider uppercase bg-crimson-vivid text-white transition">01. Benang Sari</button>
+            <button type="button" data-part="petal" class="anatomy-tab px-3.5 py-1.5 rounded-full text-xs tracking-wider uppercase bg-white/5 text-warmgray hover:text-ivory transition">02. Kelopak</button>
+            <button type="button" data-part="stem" class="anatomy-tab px-3.5 py-1.5 rounded-full text-xs tracking-wider uppercase bg-white/5 text-warmgray hover:text-ivory transition">03. Batang Tunggal</button>
+            <button type="button" data-part="bulb" class="anatomy-tab px-3.5 py-1.5 rounded-full text-xs tracking-wider uppercase bg-white/5 text-warmgray hover:text-ivory transition">04. Umbi Lycorine</button>
+          </div>
+
+          <div id="anatomy-content" class="p-6 rounded-2xl bg-void/80 border border-crimson-vivid/25 space-y-3 transition-all duration-300">
+            <span id="anatomy-badge" class="text-xs uppercase tracking-[0.2em] text-crimson-glow font-medium">Struktur Khas Laba-Laba</span>
+            <h3 id="anatomy-title" class="font-serif text-2xl sm:text-3xl text-ivory font-semibold">Benang Sari (Stamen) Panjang Melengkung</h3>
+            <p id="anatomy-desc" class="text-warmgray text-sm sm:text-base leading-relaxed">
+              Enam hingga tujuh kuntum bunga tumbuh melingkar dalam satu payung (*umbel*). Dari pusatnya menjulur benang-benang sari tipis super panjang yang melengkung ke atas seperti kaki laba-laba merah—itulah asal nama bahasa Inggrisnya, <em class="text-ivory">Red Spider Lily</em>.
+            </p>
+            <div id="anatomy-fact" class="pt-2 border-t border-white/10 text-xs text-ivory/80 flex items-center gap-2">
+              <span class="text-crimson-glow">✦</span>
+              <span>Panjang benang sari dapat mencapai 2–3 kali lipat panjang kelopaknya.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Core Botanical Pillars (Tilt Cards) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <article class="reveal tilt-card rounded-2xl p-7 border border-white/10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-jp text-2xl text-crimson-vivid">葉見ず花見ず</span>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-crimson-deep/40 text-crimson-glow border border-crimson-vivid/30">Fenomena Langka</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-ivory mb-3">
+              Daun & Bunga Tak Pernah Bertemu
+            </h3>
+            <p class="text-warmgray text-sm leading-relaxed">
+              Dikenal sebagai <em class="text-ivory">Hamizu Hanamizu</em>. Tangkai bunga muncul tiba-tiba dari tanah gundul pada September dan mekar penuh tanpa sehelai daun pun. Setelah bunga layu sepenuhnya, barulah daun hijau tumbuh sepanjang musim dingin lalu menghilang sebelum musim panas.
+            </p>
+          </div>
+          <p class="mt-6 pt-4 border-t border-white/[0.07] text-xs italic text-ivory/75">
+            “Ketika bunga mekar, daun merindu; ketika daun tumbuh, bunga telah tiada.”
+          </p>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="reveal tilt-card rounded-2xl p-7 border border-white/10 flex flex-col justify-between" style="transition-delay: 120ms;">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-jp text-2xl text-crimson-vivid">曼珠沙華</span>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-crimson-deep/40 text-crimson-glow border border-crimson-vivid/30">Morfologi</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-ivory mb-3">
+              Mahkota Berombak & Kaki Laba-Laba
+            </h3>
+            <p class="text-warmgray text-sm leading-relaxed">
+              Kelopaknya sempit, bertepi keriting halus, dan melengkung tajam ke belakang (*recurved*), membiarkan benang sari menjulur bebas menangkap angin dan kupu-kupu ekor layang-layang (*swallowtail*), penyerbuk utamanya di alam liar.
+            </p>
+          </div>
+          <p class="mt-6 pt-4 border-t border-white/[0.07] text-xs italic text-ivory/75">
+            Tinggi tangkai rata-rata 30–70 cm, berdiri tegak tanpa percabangan.
+          </p>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="reveal tilt-card rounded-2xl p-7 border border-white/10 flex flex-col justify-between" style="transition-delay: 240ms;">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-jp text-2xl text-crimson-vivid">毒と守り</span>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-crimson-deep/40 text-crimson-glow border border-crimson-vivid/30">Alkaloid Alami</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-ivory mb-3">
+              Racun Lycorine sebagai Perisai
+            </h3>
+            <p class="text-warmgray text-sm leading-relaxed">
+              Seluruh bagian tanaman—terutama umbinya—mengandung alkaloid beracun bernama <strong class="text-ivory font-medium">Lycorine</strong>. Meski berbahaya jika tertelan manusia atau hewan, racun inilah yang membuat tikus tanah dan hama menjauhinya.
+            </p>
+          </div>
+          <p class="mt-6 pt-4 border-t border-white/[0.07] text-xs italic text-ivory/75">
+            Keindahan mematikan yang bekerja sebagai pelindung alami ekosistem.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. MAKNA MENDALAM & FILOSOFI (INTERACTIVE COLOR SELECTOR)
+  ========================================================== -->
+  <section id="filosofi" class="relative py-24 sm:py-32 px-5 sm:px-8 border-t border-white/[0.06] bg-obsidian/50 z-10">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal text-center max-w-3xl mx-auto mb-16">
+        <p class="text-xs uppercase tracking-[0.25em] text-crimson-glow mb-3">02 • Simbolisme & Filosofi</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory leading-tight">
+          Makna di Balik <span class="italic text-crimson-vivid">“Tepian Seberang”</span>
+        </h2>
+        <p class="text-warmgray mt-4 leading-relaxed">
+          Dalam bahasa Jepang, <strong class="text-ivory">Higan (彼岸)</strong> berarti “tepian seberang”—merujuk pada alam baka di seberang Sungai Sanzu serta pekan ekuinoks musim gugur saat batas antara dunia yang hidup dan yang telah tiada dipercaya menipis.
+        </p>
+      </div>
+
+      <!-- Philosophical Pillars -->
+      <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+        <div class="p-7 rounded-2xl bg-void/90 border border-white/10">
+          <h3 class="font-serif text-2xl text-ivory mb-2 flex items-center gap-3">
+            <span class="text-crimson-vivid font-jp">別れと再会</span>
+            <span>Perpisahan & Reinkarnasi</span>
+          </h3>
+          <p class="text-warmgray text-sm sm:text-base leading-relaxed">
+            Karena daun dan bunganya tidak pernah berada pada waktu yang sama, Higanbana menjadi lambang <span class="text-ivory">perpisahan yang tak terelakkan</span>—dua jiwa yang saling mencintai namun ditakdirkan tak pernah berjumpa lagi di kehidupan ini, sembari menanti pertemuan kembali di siklus reinkarnasi berikutnya.
+          </p>
+        </div>
+
+        <div class="p-7 rounded-2xl bg-void/90 border border-white/10">
+          <h3 class="font-serif text-2xl text-ivory mb-2 flex items-center gap-3">
+            <span class="text-crimson-vivid font-jp">不滅の記憶</span>
+            <span>Kenangan Abadi & Keikhlasan</span>
+          </h3>
+          <p class="text-warmgray text-sm sm:text-base leading-relaxed">
+            Dalam bahasa bunga Jepang (<em class="text-ivory">Hanakotoba</em>), Higanbana membawa pesan <span class="text-ivory">“Aku hanya memikirkanmu”</span>, penyerahan diri yang tulus, serta keteguhan hati melepas masa lalu dengan penuh hormat.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Color Meaning Switcher -->
+      <div class="reveal rounded-3xl border border-white/10 bg-void/95 p-6 sm:p-10 shadow-2xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-warmgray">Eksplorasi Variasi Spesies</span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-ivory mt-1">Tiga Cahaya Warna & Maknanya</h3>
+          </div>
+
+          <!-- Color Switcher Buttons -->
+          <div class="flex flex-wrap gap-3" role="tablist" aria-label="Pilih Warna Higanbana">
+            <button type="button" data-color="red" class="color-btn active flex items-center gap-2.5 px-4 py-2.5 rounded-full border border-red-500 bg-red-950/50 text-ivory text-xs sm:text-sm font-medium transition-all">
+              <span class="w-3 h-3 rounded-full bg-red-500 shadow-[0_0_10px_#ef4444]"></span>
+              <span>Merah (Aka)</span>
+            </button>
+            <button type="button" data-color="white" class="color-btn flex items-center gap-2.5 px-4 py-2.5 rounded-full border border-white/15 bg-white/[0.03] text-warmgray hover:text-ivory text-xs sm:text-sm font-medium transition-all">
+              <span class="w-3 h-3 rounded-full bg-stone-100 shadow-[0_0_10px_#f5f5f4]"></span>
+              <span>Putih (Shiro)</span>
+            </button>
+            <button type="button" data-color="yellow" class="color-btn flex items-center gap-2.5 px-4 py-2.5 rounded-full border border-white/15 bg-white/[0.03] text-warmgray hover:text-ivory text-xs sm:text-sm font-medium transition-all">
+              <span class="w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_10px_#fbbf24]"></span>
+              <span>Kuning (Kiiro)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Color Showcase Panel -->
+        <div id="color-panel" class="pt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-4 flex items-center justify-center">
+            <div id="color-glow-circle" class="w-44 h-44 sm:w-52 sm:h-52 rounded-full flex flex-col items-center justify-center border border-red-500/40 bg-gradient-to-b from-red-950/60 to-void shadow-[0_0_60px_rgba(220,38,38,0.35)] transition-all duration-500">
+              <span id="color-kanji" class="font-jp text-4xl sm:text-5xl text-red-400 transition-colors duration-500">赤彼岸花</span>
+              <span id="color-latin" class="text-xs italic text-warmgray mt-2">Lycoris radiata</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-block px-3 py-1 rounded-full text-xs tracking-widest uppercase bg-red-500/15 text-red-400 border border-red-500/30" id="color-tag">
+              Gairah • Kenangan Abadi • Perpisahan
+            </div>
+            <h4 id="color-title" class="font-serif text-3xl text-ivory font-semibold">
+              Higanbana Merah — Bara Kesetiaan & Duka yang Indah
+            </h4>
+            <p id="color-desc" class="text-warmgray text-sm sm:text-base leading-relaxed">
+              Varian paling ikonik yang mewarnai pematang sawah dan kuil di Jepang setiap September. Warna merah pekatnya melambangkan intensitas emosi: cinta yang tak lekang waktu, kesedihan saat melepas kepergian, serta harapan untuk bertemu kembali di kehidupan mendatang.
+            </p>
+            <p id="color-quote" class="font-serif italic text-lg text-ivory/90 pt-2">
+              “Satu-satunya bunga yang menyala di jalan menuju keabadian.”
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. BUDAYA & SEJARAH JEPANG
+  ========================================================== -->
+  <section id="budaya" class="relative py-24 sm:py-32 px-5 sm:px-8 border-t border-white/[0.06] z-10">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal max-w-2xl mb-16">
+        <p class="text-xs uppercase tracking-[0.25em] text-crimson-glow mb-3">03 • Legenda, Tradisi & Budaya Pop</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory leading-tight">
+          Jejak Higanbana dalam <span class="italic text-crimson-vivid">Sejarah & Imajinasi</span>
+        </h2>
+      </div>
+
+      <!-- Editorial Timeline / Narrative Blocks -->
+      <div class="space-y-8">
+        <!-- Item 1 -->
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 p-7 sm:p-9 rounded-3xl bg-obsidian/80 border border-white/10 hover:border-crimson-vivid/35 transition-colors">
+          <div class="lg:col-span-4 flex flex-col justify-between">
+            <span class="font-serif text-4xl sm:text-5xl text-crimson-vivid/60 font-bold">I.</span>
+            <div class="mt-4">
+              <span class="text-xs uppercase tracking-[0.2em] text-crimson-glow">Mitologi & Tradisi Higan</span>
+              <h3 class="font-serif text-2xl sm:text-3xl text-ivory mt-1">Penjaga Tepian Sungai Sanzu</h3>
+            </div>
+          </div>
+          <div class="lg:col-span-8 text-warmgray text-sm sm:text-base leading-relaxed space-y-3 border-t lg:border-t-0 lg:border-l border-white/10 pt-5 lg:pt-0 lg:pl-8">
+            <p>
+              Dalam tradisi Buddhis Jepang, Higanbana dikenal pula sebagai <strong class="text-ivory">Manjushage (曼珠沙華)</strong>—bunga surgawi berwarna merah yang dalam kitab *Sutra Teratai* gugur dari langit sebagai pertanda peristiwa agung dan penuntun jiwa meninggalkan keterikatan duniawi.
+            </p>
+            <p>
+              Masyarakat meyakini hamparan merahnya memandu arwah para leluhur melintasi <em class="text-ivory">Sanzu-no-Kawa</em> (sungai pembatas dunia fana dan alam baka), sehingga mekarnya selalu bertepatan dengan festival ziarah makam <strong class="text-ivory">Aki no Higan</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 p-7 sm:p-9 rounded-3xl bg-obsidian/80 border border-white/10 hover:border-crimson-vivid/35 transition-colors">
+          <div class="lg:col-span-4 flex flex-col justify-between">
+            <span class="font-serif text-4xl sm:text-5xl text-crimson-vivid/60 font-bold">II.</span>
+            <div class="mt-4">
+              <span class="text-xs uppercase tracking-[0.2em] text-crimson-glow">Kearifan Agraris Kuno</span>
+              <h3 class="font-serif text-2xl sm:text-3xl text-ivory mt-1">Pelindung Pematang Sawah & Makam</h3>
+            </div>
+          </div>
+          <div class="lg:col-span-8 text-warmgray text-sm sm:text-base leading-relaxed space-y-3 border-t lg:border-t-0 lg:border-l border-white/10 pt-5 lg:pt-0 lg:pl-8">
+            <p>
+              Mengapa Higanbana begitu sering tumbuh berderet rapi di pemakaman kuno dan pematang sawah? Jawabannya bukan sekadar mitos, melainkan kecerdasan ekologis para petani Jepang masa lalu.
+            </p>
+            <p>
+              Sebelum era kremasi meluas, umbi Higanbana ditanam di sekitar makam dan tanggul irigasi sawah karena kandungan <strong class="text-ivory">Lycorine</strong> mengusir tikus tanah dan hewan penggali yang dapat merusak makam maupun membobol tanggul air sawah. Selain itu, umbinya pernah menjadi cadangan pangan darurat saat paceklik setelah melalui proses pencucian dan perebusan berulang untuk melarutkan racunnya.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 p-7 sm:p-9 rounded-3xl bg-obsidian/80 border border-white/10 hover:border-crimson-vivid/35 transition-colors">
+          <div class="lg:col-span-4 flex flex-col justify-between">
+            <span class="font-serif text-4xl sm:text-5xl text-crimson-vivid/60 font-bold">III.</span>
+            <div class="mt-4">
+              <span class="text-xs uppercase tracking-[0.2em] text-crimson-glow">Sastra & Budaya Pop Modern</span>
+              <h3 class="font-serif text-2xl sm:text-3xl text-ivory mt-1">Ikon Tragedi Indah & Transformasi</h3>
+            </div>
+          </div>
+          <div class="lg:col-span-8 text-warmgray text-sm sm:text-base leading-relaxed space-y-3 border-t lg:border-t-0 lg:border-l border-white/10 pt-5 lg:pt-0 lg:pl-8">
+            <p>
+              Dari cerpen klasik <em class="text-ivory">Gon, si Rubah Kecil</em> karya Niimi Nankichi hingga visual sinematik anime dan gim modern (seperti *Demon Slayer*, *Tokyo Ghoul*, *86*, dan *Dororo*), Higanbana hadir sebagai penanda titik balik emosional.
+            </p>
+            <p>
+              Ketika kelopaknya muncul di layar, penonton langsung menangkap isyarat visual: sebuah perpisahan besar, pengorbanan, atau kelahiran kembali karakter dari kegelapan menuju takdir barunya.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. GALERI FAKTA SINGKAT & KUTIPAN PUITIS INTERAKTIF
+  ========================================================== -->
+  <section id="fakta" class="relative py-24 sm:py-32 px-5 sm:px-8 border-t border-white/[0.06] bg-gradient-to-b from-obsidian/70 to-void z-10">
+    <div class="max-w-5xl mx-auto">
+      <div class="reveal text-center mb-14">
+        <p class="text-xs uppercase tracking-[0.25em] text-crimson-glow mb-3">04 • Kurasi Fakta & Syair</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory">
+          Jejak Singkat & <span class="italic text-crimson-vivid">Gema Puisi</span>
+        </h2>
+      </div>
+
+      <!-- Interactive Fact & Quote Carousel Card -->
+      <div class="reveal relative rounded-3xl border border-crimson-vivid/30 bg-void/95 p-7 sm:p-12 shadow-[0_0_70px_rgba(153,27,27,0.2)]">
+        <div class="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-warmgray mb-6">
+          <span id="carousel-category" class="text-crimson-glow font-medium">Fakta Unik #01</span>
+          <span id="carousel-counter">01 / 05</span>
+        </div>
+
+        <div id="carousel-body" class="min-h-[170px] flex flex-col justify-center transition-opacity duration-300">
+          <h3 id="carousel-title" class="font-serif text-2xl sm:text-4xl text-ivory font-semibold leading-snug mb-4">
+            Klon Genetik yang Tersebar di Seluruh Jepang
+          </h3>
+          <p id="carousel-text" class="text-warmgray text-base sm:text-lg leading-relaxed">
+            Sebagian besar Higanbana merah di Jepang merupakan tanaman triploid yang mandul dan tidak menghasilkan biji. Artinya, hampir seluruh hamparan Higanbana di Jepang berkembang biak secara vegetatif melalui pembelahan umbi dari induk leluhur yang sama sejak ribuan tahun lalu.
+          </p>
+        </div>
+
+        <!-- Carousel Controls -->
+        <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+          <div id="carousel-dots" class="flex items-center gap-2">
+            <!-- Dots injected by JS -->
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button id="prev-slide" type="button" class="p-3 rounded-full border border-white/15 bg-white/[0.03] hover:bg-crimson-vivid hover:border-crimson-vivid text-ivory transition-all" aria-label="Fakta Sebelumnya">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button id="next-slide" type="button" class="p-3 rounded-full border border-white/15 bg-white/[0.03] hover:bg-crimson-vivid hover:border-crimson-vivid text-ivory transition-all" aria-label="Fakta Berikutnya">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Closing Poetic Haiku -->
+      <div class="reveal mt-20 text-center max-w-xl mx-auto space-y-4">
+        <p class="font-jp text-lg sm:text-xl tracking-[0.35em] text-crimson-vivid">
+          彼岸花 咲きて別れの 道照らす
+        </p>
+        <p class="font-serif italic text-xl sm:text-2xl text-ivory/90">
+          “Higanbana mekar menyala, menerangi jalan sunyi perpisahan.”
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="relative border-t border-white/[0.08] bg-void py-12 px-5 sm:px-8 z-10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-warmgray">
+      <div class="flex items-center gap-3">
+        <span class="w-2 h-2 rounded-full bg-crimson-vivid"></span>
+        <span class="font-serif text-base tracking-[0.2em] text-ivory">HIGANBANA — 彼岸花</span>
+      </div>
+      <p class="text-center sm:text-right">
+        Monograf Editorial Botani & Budaya Jepang • <span class="text-ivory/80">Lycoris radiata</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE SCRIPTS (Particles, Anatomy, Color Switcher, Tilt, Carousel)
+  ========================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ---------------------------------------------------------
+       * 1. HTML5 CANVAS: FLOATING HIGANBANA PETALS & EMBER PARTICLES
+       * --------------------------------------------------------- */
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      let particleColorRGB = '239, 68, 68'; // Default crimson
+      const mouse = { x: -9999, y: -9999 };
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          mouse.x = e.touches[0].clientX;
+          mouse.y = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      class PetalParticle {
+        constructor(burstOrigin = null) {
+          if (burstOrigin) {
+            this.initBurst(burstOrigin.x, burstOrigin.y);
+          } else {
+            this.reset(true);
+          }
+        }
+
+        initBurst(originX, originY) {
+          const spreadAngle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 5.2 + 1.8;
+          this.x = originX + (Math.random() - 0.5) * 18;
+          this.y = originY + (Math.random() - 0.5) * 18;
+          this.size = Math.random() * 5 + 2.2;
+          this.vx = Math.cos(spreadAngle) * speed;
+          this.vy = Math.sin(spreadAngle) * speed - 1.2;
+          this.speedY = Math.random() * 0.65 + 0.3;
+          this.speedX = (Math.random() - 0.5) * 0.45;
+          this.angle = spreadAngle;
+          this.spin = (Math.random() - 0.5) * 0.06;
+          this.isFilament = Math.random() > 0.4;
+          this.opacity = 0.92;
+          this.isBurst = true;
+          this.life = 1;
+        }
+
+        reset(initial = false) {
+          this.x = Math.random() * width;
+          this.y = initial ? Math.random() * height : -20;
+          this.size = Math.random() * 4.5 + 1.8;
+          this.vx = 0;
+          this.vy = 0;
+          this.speedY = Math.random() * 0.65 + 0.25;
+          this.speedX = (Math.random() - 0.5) * 0.45;
+          this.angle = Math.random() * Math.PI * 2;
+          this.spin = (Math.random() - 0.5) * 0.025;
+          this.isFilament = Math.random() > 0.45; // Mix of glowing pollen dots & slender petal filaments
+          this.opacity = Math.random() * 0.55 + 0.18;
+          this.isBurst = false;
+          this.life = 1;
+        }
+
+        update() {
+          if (this.isBurst) {
+            this.x += this.vx;
+            this.y += this.vy;
+            this.vx *= 0.95;
+            this.vy = this.vy * 0.95 + 0.04;
+            this.angle += this.spin;
+            this.life -= 0.013;
+            this.opacity = Math.max(0, this.life * 0.9);
+            return;
+          }
+
+          this.y += this.speedY;
+          this.x += this.speedX + Math.sin(this.angle) * 0.35;
+          this.angle += this.spin;
+
+          // Subtle repulsion/swirl around cursor
+          const dx = this.x - mouse.x;
+          const dy = this.y - mouse.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 130 && dist > 0) {
+            const force = (130 - dist) / 130;
+            this.x += (dx / dist) * force * 1.8;
+            this.y += (dy / dist) * force * 1.2;
+          }
+
+          if (this.y > height + 25 || this.x < -30 || this.x > width + 30) {
+            this.reset(false);
+          }
+        }
+
+        draw() {
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.angle);
+
+          if (this.isFilament) {
+            // Slender curved stamen filament
+            ctx.beginPath();
+            ctx.moveTo(-this.size * 2.2, 0);
+            ctx.quadraticCurveTo(0, -this.size * 1.3, this.size * 2.2, 0);
+            ctx.strokeStyle = `rgba(${particleColorRGB}, ${this.opacity})`;
+            ctx.lineWidth = this.isBurst ? 1.6 : 1.2;
+            ctx.stroke();
+          } else {
+            // Glowing ember / anther tip
+            ctx.beginPath();
+            ctx.arc(0, 0, this.size * 0.65, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${particleColorRGB}, ${Math.min(1, this.opacity + 0.15)})`;
+            ctx.shadowBlur = this.isBurst ? 16 : 10;
+            ctx.shadowColor = `rgba(${particleColorRGB}, 0.9)`;
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+
+      const particleCount = Math.min(55, Math.floor((width * height) / 22000));
+      const particles = Array.from({ length: Math.max(24, particleCount) }, () => new PetalParticle());
+      let burstParticles = [];
+
+      function spawnFlowerParticleBurst(originX, originY, count = 34) {
+        for (let i = 0; i < count; i++) {
+          burstParticles.push(new PetalParticle({ x: originX, y: originY }));
+        }
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.update();
+          p.draw();
+        }
+        burstParticles = burstParticles.filter((bp) => bp.life > 0);
+        for (const bp of burstParticles) {
+          bp.update();
+          bp.draw();
+        }
+        requestAnimationFrame(animateParticles);
+      }
+      animateParticles();
+
+      /* ---------------------------------------------------------
+       * 2. HERO SVG REBLOOM INTERACTION (WEB ANIMATIONS API)
+       * --------------------------------------------------------- */
+      const rebloomBtn = document.getElementById('rebloom-btn');
+      const rebloomIcon = document.getElementById('rebloom-icon');
+      const rebloomLabel = document.getElementById('rebloom-label');
+      const heroSvg = document.getElementById('hero-higanbana-svg');
+      const heroHaloEl = document.getElementById('hero-flower-halo');
+      let isReblooming = false;
+      let rebloomTimeout = null;
+
+      function triggerRebloom() {
+        if (!heroSvg) return;
+
+        // Cancel any ongoing sequence cleanly so rapid clicks never jam
+        if (rebloomTimeout) {
+          clearTimeout(rebloomTimeout);
+          rebloomTimeout = null;
+        }
+        isReblooming = true;
+
+        // Visual feedback on button
+        if (rebloomLabel && rebloomIcon && rebloomBtn) {
+          rebloomLabel.textContent = 'Memekarkan...';
+          rebloomBtn.classList.add('border-crimson-glow', 'text-ivory', 'bg-crimson-deep/45');
+          rebloomIcon.classList.remove('spin-once');
+          void rebloomIcon.offsetWidth;
+          rebloomIcon.classList.add('spin-once');
+        }
+
+        const petalGroup = heroSvg.querySelector('.petal-animate');
+        const petalRibbons = heroSvg.querySelectorAll('.petal-ribbon');
+        const stamens = heroSvg.querySelectorAll('.stamen-line');
+        const antherDots = heroSvg.querySelectorAll('.anther-dot');
+        const coreRing = heroSvg.querySelector('#flower-core-ring');
+
+        // Cancel existing Web Animations on SVG elements
+        [petalGroup, coreRing, ...petalRibbons, ...stamens, ...antherDots].forEach((el) => {
+          if (el) el.getAnimations().forEach((anim) => anim.cancel());
+        });
+
+        // Stage 1 (0 - 360ms): Contract petals & retract stamens tightly to the center bud
+        if (petalGroup) {
+          petalGroup.animate(
+            [
+              { transform: 'scale(1) rotate(0deg)', opacity: 1 },
+              { transform: 'scale(0.18) rotate(-22deg)', opacity: 0.45 },
+            ],
+            { duration: 350, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+          );
+        }
+
+        petalRibbons.forEach((ribbon, idx) => {
+          const dir = idx % 2 === 0 ? -1 : 1;
+          ribbon.animate(
+            [
+              { transform: 'scale(1) rotate(0deg)', opacity: 1 },
+              { transform: `scale(0.22) rotate(${dir * 26}deg)`, opacity: 0.35 },
+            ],
+            { duration: 350, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+          );
+        });
+
+        stamens.forEach((line) => {
+          const len = typeof line.getTotalLength === 'function' ? Math.ceil(line.getTotalLength()) : 260;
+          line.style.strokeDasharray = `${len}`;
+          line.animate(
+            [
+              { strokeDashoffset: 0, opacity: 1 },
+              { strokeDashoffset: len, opacity: 0.2 },
+            ],
+            { duration: 330, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+          );
+        });
+
+        antherDots.forEach((dot) => {
+          dot.animate(
+            [
+              { transform: 'scale(1)', opacity: 1 },
+              { transform: 'scale(0)', opacity: 0 },
+            ],
+            { duration: 280, easing: 'ease-in', fill: 'forwards' }
+          );
+        });
+
+        // Stage 2 (at 360ms): Dramatic staggered bloom + crimson glow pulse + canvas particle burst
+        rebloomTimeout = setTimeout(() => {
+          // Calculate center of the flower head in viewport coordinates for particle burst
+          const svgRect = heroSvg.getBoundingClientRect();
+          const centerX = svgRect.left + svgRect.width * 0.5;
+          const centerY = svgRect.top + svgRect.height * 0.474;
+          spawnFlowerParticleBurst(centerX, centerY, 38);
+
+          // Strong crimson halo & SVG glow pulse
+          if (heroHaloEl) {
+            heroHaloEl.animate(
+              [
+                { transform: 'scale(0.85)', opacity: 0.4 },
+                { transform: 'scale(1.32)', opacity: 1 },
+                { transform: 'scale(1)', opacity: 0.85 },
+              ],
+              { duration: 1100, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+            );
+          }
+
+          heroSvg.animate(
+            [
+              { filter: 'drop-shadow(0 0 8px rgba(239, 68, 68, 0.5))' },
+              { filter: 'drop-shadow(0 0 28px rgba(252, 165, 165, 0.95))' },
+              { filter: 'drop-shadow(0 0 10px rgba(239, 68, 68, 0.55))' },
+            ],
+            { duration: 1150, easing: 'ease-out' }
+          );
+
+          if (coreRing) {
+            coreRing.animate(
+              [
+                { r: '6', opacity: 1, strokeWidth: '2.5' },
+                { r: '42', opacity: 0, strokeWidth: '0.5' },
+              ],
+              { duration: 900, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+            );
+          }
+
+          // Expand whole petal crown
+          if (petalGroup) {
+            petalGroup.animate(
+              [
+                { transform: 'scale(0.18) rotate(-22deg)', opacity: 0.45 },
+                { transform: 'scale(1.07) rotate(3deg)', opacity: 1, offset: 0.72 },
+                { transform: 'scale(1) rotate(0deg)', opacity: 1 },
+              ],
+              { duration: 950, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
+            );
+          }
+
+          // Staggered unfurling of individual recurved petals
+          petalRibbons.forEach((ribbon, idx) => {
+            const dir = idx % 2 === 0 ? -1 : 1;
+            const staggerDelay = idx * 42;
+            ribbon.animate(
+              [
+                { transform: `scale(0.22) rotate(${dir * 26}deg)`, opacity: 0.35 },
+                { transform: `scale(1.08) rotate(${-dir * 4}deg)`, opacity: 1, offset: 0.75 },
+                { transform: 'scale(1) rotate(0deg)', opacity: 1 },
+              ],
+              {
+                duration: 880,
+                delay: staggerDelay,
+                easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                fill: 'forwards',
+              }
+            );
+          });
+
+          // Staggered extending of long spider stamens
+          stamens.forEach((line, idx) => {
+            const len = typeof line.getTotalLength === 'function' ? Math.ceil(line.getTotalLength()) : 260;
+            const staggerDelay = 120 + idx * 38;
+            line.animate(
+              [
+                { strokeDashoffset: len, opacity: 0.25 },
+                { strokeDashoffset: 0, opacity: 1 },
+              ],
+              {
+                duration: 920,
+                delay: staggerDelay,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                fill: 'forwards',
+              }
+            );
+          });
+
+          // Pop-in glowing anther pollen tips at the ends of stamens
+          antherDots.forEach((dot, idx) => {
+            const staggerDelay = 520 + idx * 32;
+            dot.animate(
+              [
+                { transform: 'scale(0)', opacity: 0 },
+                { transform: 'scale(1.6)', opacity: 1, offset: 0.65 },
+                { transform: 'scale(1)', opacity: 1 },
+              ],
+              {
+                duration: 520,
+                delay: staggerDelay,
+                easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                fill: 'forwards',
+              }
+            );
+          });
+
+          // Restore button state after bloom finishes
+          rebloomTimeout = setTimeout(() => {
+            isReblooming = false;
+            if (rebloomLabel && rebloomBtn) {
+              rebloomLabel.textContent = 'Mekarkan Ulang Kelopak';
+              rebloomBtn.classList.remove('border-crimson-glow', 'text-ivory', 'bg-crimson-deep/45');
+            }
+          }, 1050);
+        }, 360);
+      }
+
+      if (rebloomBtn) {
+        rebloomBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          triggerRebloom();
+        });
+      }
+      if (heroSvg) {
+        heroSvg.addEventListener('click', triggerRebloom);
+      }
+      // Run an initial bloom entrance when page loads
+      setTimeout(triggerRebloom, 250);
+
+      /* ---------------------------------------------------------
+       * 3. SCROLL-REVEAL OBSERVER
+       * --------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      /* ---------------------------------------------------------
+       * 4. 3D TILT HOVER EFFECT FOR BOTANY CARDS
+       * --------------------------------------------------------- */
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateX = ((y / rect.height) - 0.5) * -7;
+          const rotateY = ((x / rect.width) - 0.5) * 7;
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+
+      /* ---------------------------------------------------------
+       * 5. INTERACTIVE ANATOMY HOTSPOTS & TABS
+       * --------------------------------------------------------- */
+      const anatomyData = {
+        stamen: {
+          badge: 'Struktur Khas Laba-Laba',
+          title: 'Benang Sari (Stamen) Panjang Melengkung',
+          desc: 'Enam hingga tujuh kuntum bunga tumbuh melingkar dalam satu payung (umbel). Dari pusatnya menjulur benang-benang sari tipis super panjang yang melengkung ke atas seperti kaki laba-laba merah—itulah asal nama bahasa Inggrisnya, Red Spider Lily.',
+          fact: 'Panjang benang sari dapat mencapai 2–3 kali lipat panjang kelopaknya.',
+        },
+        petal: {
+          badge: 'Mahkota Berombak',
+          title: 'Kelopak Sempit Melengkung ke Belakang',
+          desc: 'Alih-alih berbentuk mangkuk seperti lili pada umumnya, enam tepal (kelopak) Higanbana bertekstur berombak di tepinya dan menggulung anggun ke arah belakang sehingga pusat bunganya terbuka sepenuhnya.',
+          fact: 'Bentuk melengkung ini mempermudah kupu-kupu besar hinggap sambil mengepakkan sayap.',
+        },
+        stem: {
+          badge: 'Fenomena Hamizu Hanamizu',
+          title: 'Tangkai Tunggal Tanpa Sehelai Daun',
+          desc: 'Tangkai silindris kokoh menjulang langsung dari tanah setelah hujan awal musim gugur tanpa ditemani daun. Daun hijau berbentuk pita baru muncul setelah seluruh bunga layu dan gugur.',
+          fact: 'Tangkai dapat tumbuh hingga 10 cm dalam satu hari saat fase kemunculan.',
+        },
+        bulb: {
+          badge: 'Pertahanan Biologis',
+          title: 'Umbi Bawah Tanah Kaya Alkaloid Lycorine',
+          desc: 'Di bawah permukaan tanah tersimpan umbi berlapis yang menyimpan energi cadangan selama musim panas sekaligus senyawa beracun Lycorine untuk melindungi tanaman dari hewan pengerat.',
+          fact: 'Dalam pengobatan modern, senyawa turunan keluarga Amaryllidaceae (galantamine) diteliti untuk terapi saraf.',
+        },
+      };
+
+      const anatomyBtns = document.querySelectorAll('.anatomy-btn');
+      const anatomyTabs = document.querySelectorAll('.anatomy-tab');
+
+      function selectAnatomyPart(partKey) {
+        const data = anatomyData[partKey];
+        if (!data) return;
+
+        document.getElementById('anatomy-badge').textContent = data.badge;
+        document.getElementById('anatomy-title').textContent = data.title;
+        document.getElementById('anatomy-desc').textContent = data.desc;
+        document.getElementById('anatomy-fact').innerHTML = `<span class="text-crimson-glow">✦</span><span>${data.fact}</span>`;
+
+        anatomyBtns.forEach((btn) => {
+          const isActive = btn.dataset.part === partKey;
+          btn.classList.toggle('bg-crimson-vivid', isActive);
+          btn.classList.toggle('shadow-[0_0_15px_#ef4444]', isActive);
+          btn.classList.toggle('bg-crimson-dark', !isActive);
+        });
+
+        anatomyTabs.forEach((tab) => {
+          const isActive = tab.dataset.part === partKey;
+          tab.classList.toggle('bg-crimson-vivid', isActive);
+          tab.classList.toggle('text-white', isActive);
+          tab.classList.toggle('bg-white/5', !isActive);
+          tab.classList.toggle('text-warmgray', !isActive);
+        });
+      }
+
+      anatomyBtns.forEach((btn) => btn.addEventListener('click', () => selectAnatomyPart(btn.dataset.part)));
+      anatomyTabs.forEach((tab) => tab.addEventListener('click', () => selectAnatomyPart(tab.dataset.part)));
+
+      /* ---------------------------------------------------------
+       * 6. INTERACTIVE COLOR & SYMBOLISM SWITCHER
+       * --------------------------------------------------------- */
+      const colorThemes = {
+        red: {
+          rgb: '239, 68, 68',
+          orbGlow: 'rgba(220, 38, 38, 0.35)',
+          kanji: '赤彼岸花',
+          latin: 'Lycoris radiata',
+          tag: 'Gairah • Kenangan Abadi • Perpisahan',
+          title: 'Higanbana Merah — Bara Kesetiaan & Duka yang Indah',
+          desc: 'Varian paling ikonik yang mewarnai pematang sawah dan kuil di Jepang setiap September. Warna merah pekatnya melambangkan intensitas emosi: cinta yang tak lekang waktu, kesedihan saat melepas kepergian, serta harapan untuk bertemu kembali di kehidupan mendatang.',
+          quote: '“Satu-satunya bunga yang menyala di jalan menuju keabadian.”',
+          circleClass: 'border-red-500/40 from-red-950/60 to-void shadow-[0_0_60px_rgba(220,38,38,0.35)]',
+          kanjiColor: 'text-red-400',
+          tagClass: 'bg-red-500/15 text-red-400 border-red-500/30',
+        },
+        white: {
+          rgb: '245, 245, 244',
+          orbGlow: 'rgba(231, 229, 228, 0.22)',
+          kanji: '白彼岸花',
+          latin: 'Lycoris albiflora',
+          tag: 'Kemurnian • Doa • Harapan Baru',
+          title: 'Higanbana Putih — Keheningan Doa & Cahaya Kedamaian',
+          desc: 'Hibrida alami yang jauh lebih jarang dijumpai dibanding varian merahnya. Kelopak putih gadingnya memancarkan ketenangan spiritual, melambangkan ketulusan doa untuk jiwa yang telah berpulang serta lembaran baru yang bersih dari penyesalan.',
+          quote: '“Dalam hening putihnya, duka berubah menjadi doa yang menenangkan.”',
+          circleClass: 'border-stone-200/40 from-stone-800/50 to-void shadow-[0_0_60px_rgba(245,245,244,0.25)]',
+          kanjiColor: 'text-stone-100',
+          tagClass: 'bg-stone-200/15 text-stone-200 border-stone-300/30',
+        },
+        yellow: {
+          rgb: '251, 191, 36',
+          orbGlow: 'rgba(245, 158, 11, 0.28)',
+          kanji: '黄彼岸花',
+          latin: 'Lycoris aurea',
+          tag: 'Ketulusan • Keberanian • Cahaya Hangat',
+          title: 'Higanbana Kuning — Lentera Keberanian di Tengah Senja',
+          desc: 'Dikenal pula sebagai Golden Spider Lily. Warna emasnya yang hangat menghadirkan nuansa optimisme dan ketulusan hati—mengingatkan bahwa setiap akhir musim selalu membawa janji kehangatan yang baru.',
+          quote: '“Bagai lentera emas yang menyala lembut di ujung musim gugur.”',
+          circleClass: 'border-amber-400/40 from-amber-950/60 to-void shadow-[0_0_60px_rgba(251,191,36,0.3)]',
+          kanjiColor: 'text-amber-300',
+          tagClass: 'bg-amber-400/15 text-amber-300 border-amber-400/30',
+        },
+      };
+
+      const colorBtns = document.querySelectorAll('.color-btn');
+      const ambientOrb = document.getElementById('ambient-orb');
+      const heroHalo = document.getElementById('hero-flower-halo');
+
+      colorBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.color;
+          const theme = colorThemes[key];
+          if (!theme) return;
+
+          // Update global ambient & particle glow
+          particleColorRGB = theme.rgb;
+          ambientOrb.style.background = `radial-gradient(circle, ${theme.orbGlow} 0%, rgba(5, 2, 3, 0) 70%)`;
+          heroHalo.style.backgroundColor = theme.orbGlow;
+
+          // Update card UI
+          const circle = document.getElementById('color-glow-circle');
+          circle.className = `w-44 h-44 sm:w-52 sm:h-52 rounded-full flex flex-col items-center justify-center border bg-gradient-to-b transition-all duration-500 ${theme.circleClass}`;
+
+          const kanjiEl = document.getElementById('color-kanji');
+          kanjiEl.textContent = theme.kanji;
+          kanjiEl.className = `font-jp text-4xl sm:text-5xl transition-colors duration-500 ${theme.kanjiColor}`;
+
+          document.getElementById('color-latin').textContent = theme.latin;
+
+          const tagEl = document.getElementById('color-tag');
+          tagEl.textContent = theme.tag;
+          tagEl.className = `inline-block px-3 py-1 rounded-full text-xs tracking-widest uppercase border ${theme.tagClass}`;
+
+          document.getElementById('color-title').textContent = theme.title;
+          document.getElementById('color-desc').textContent = theme.desc;
+          document.getElementById('color-quote').textContent = theme.quote;
+
+          // Update button active states
+          colorBtns.forEach((b) => {
+            const active = b.dataset.color === key;
+            b.classList.toggle('border-red-500', active && key === 'red');
+            b.classList.toggle('bg-red-950/50', active && key === 'red');
+            b.classList.toggle('border-stone-200', active && key === 'white');
+            b.classList.toggle('bg-stone-800/60', active && key === 'white');
+            b.classList.toggle('border-amber-400', active && key === 'yellow');
+            b.classList.toggle('bg-amber-950/50', active && key === 'yellow');
+            b.classList.toggle('text-ivory', active);
+            b.classList.toggle('border-white/15', !active);
+            b.classList.toggle('bg-white/[0.03]', !active);
+            b.classList.toggle('text-warmgray', !active);
+          });
+        });
+      });
+
+      /* ---------------------------------------------------------
+       * 7. FACTS & POETRY CAROUSEL
+       * --------------------------------------------------------- */
+      const slides = [
+        {
+          category: 'Fakta Unik #01 • Genetika',
+          title: 'Klon Genetik yang Tersebar di Seluruh Jepang',
+          text: 'Sebagian besar Higanbana merah di Jepang merupakan tanaman triploid yang mandul dan tidak menghasilkan biji. Artinya, hampir seluruh hamparan Higanbana di Jepang berkembang biak secara vegetatif melalui pembelahan umbi dari induk leluhur yang sama sejak ribuan tahun lalu.',
+        },
+        {
+          category: 'Fakta Unik #02 • Ekologi',
+          title: 'Kalender Alam Ekuinoks Musim Gugur',
+          text: 'Higanbana memiliki ketepatan waktu mekar yang luar biasa—hampir selalu muncul tepat di sekitar tanggal 20–23 September (Shūbun no Hi), dipicu oleh penurunan suhu tanah dan hujan awal musim gugur.',
+        },
+        {
+          category: 'Fakta Unik #03 • Destinasi Terkenal',
+          title: 'Karpet 5 Juta Bunga di Kinchakuda, Saitama',
+          text: 'Taman Kinchakuda di Kota Hidaka, Prefektur Saitama, terkenal sebagai rumah bagi lebih dari lima juta batang Higanbana liar yang mekar serentak di bawah naungan hutan pinus dan cedar, menciptakan lautan merah menyala.',
+        },
+        {
+          category: 'Fakta Unik #04 • Lebih dari 1.000 Nama Lokal',
+          title: 'Bunga dengan Ribuan Julukan Rakyat',
+          text: 'Di berbagai daerah Jepang, Higanbana memiliki lebih dari 1.000 nama dialek—mulai dari Shibirebana (bunga mati rasa), Kaminari-bana (bunga petir), hingga Tengai-bana (bunga payung langit)—yang mencerminkan rasa takjub sekaligus segan masyarakat terhadapnya.',
+        },
+        {
+          category: 'Syair Klasik • Refleksi',
+          title: '“Di Mana Higanbana Mekar, Ingatan Tak Pernah Padam”',
+          text: 'Meski sering dikaitkan dengan duka, bagi masyarakat Jepang modern Higanbana juga menjadi pengingat bahwa setiap pertemuan memiliki batas waktu—sehingga setiap momen yang masih kita miliki hari ini layak dirayakan sepenuh hati.',
+        },
+      ];
+
+      let currentSlide = 0;
+      const dotsContainer = document.getElementById('carousel-dots');
+      const carouselBody = document.getElementById('carousel-body');
+
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Slide ${idx + 1}`);
+        dot.className = `h-2 rounded-full transition-all duration-300 ${idx === 0 ? 'w-7 bg-crimson-vivid' : 'w-2 bg-white/25 hover:bg-white/50'}`;
+        dot.addEventListener('click', () => goToSlide(idx));
+        dotsContainer.appendChild(dot);
+      });
+
+      function goToSlide(index) {
+        currentSlide = (index + slides.length) % slides.length;
+        carouselBody.style.opacity = '0';
+
+        setTimeout(() => {
+          const item = slides[currentSlide];
+          document.getElementById('carousel-category').textContent = item.category;
+          document.getElementById('carousel-counter').textContent = `${String(currentSlide + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+          document.getElementById('carousel-title').textContent = item.title;
+          document.getElementById('carousel-text').textContent = item.text;
+
+          Array.from(dotsContainer.children).forEach((dot, idx) => {
+            dot.className = `h-2 rounded-full transition-all duration-300 ${idx === currentSlide ? 'w-7 bg-crimson-vivid' : 'w-2 bg-white/25 hover:bg-white/50'}`;
+          });
+
+          carouselBody.style.opacity = '1';
+        }, 180);
+      }
+
+      document.getElementById('prev-slide').addEventListener('click', () => goToSlide(currentSlide - 1));
+      document.getElementById('next-slide').addEventListener('click', () => goToSlide(currentSlide + 1));
+    });
+  </script>
+</body>
+</html>
